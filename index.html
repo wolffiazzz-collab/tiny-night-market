@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <base href="/tiny-night-market/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="ตลาดอาถรรพ์ (Tiny night market 3D) โดย Crooked Lantern Game Studio — เกมบริหารตลาดกลางคืนสไตล์ไทย 3D Isometric สยองขวัญปนอารมณ์ขัน เปิดร้าน 65 แบบ จ้างฮีโร่ 8 คน สักยันต์ 5 สำนัก 50 ลาย อย่าอยู่จนถึงเที่ยงคืน">
+  <meta name="theme-color" content="#0B1B26">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="ตลาดอาถรรพ์ (Tiny night market 3D) — Crooked Lantern">
+  <meta property="og:description" content="เปิดร้าน 65 แบบ จ้างฮีโร่ 8 คน สักยันต์ 5 สำนัก 50 ลาย และรับมือบอสทศกัณฐ์ทุก 10 คืน — อย่าอยู่จนถึงเที่ยงคืน">
+  <meta property="og:image" content="assets/assets/images/hero_keyart.jpg">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="ตลาดอาถรรพ์">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>ตลาดอาถรรพ์ (Tiny night market 3D) — Crooked Lantern</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0B1B26;
+      color: #F4EFE6;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+    #loading-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #1A354B 0%, #0B1B26 70%);
+      text-align: center;
+      padding: 24px;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+    .lantern-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid rgba(245, 166, 35, 0.25);
+      border-top-color: #F5A623;
+      animation: spin 1s linear infinite;
+      margin-bottom: 18px;
+    }
+    .splash-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFD166;
+      margin-bottom: 6px;
+    }
+    .splash-sub {
+      font-size: 14px;
+      color: #A8BDC9;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-splash" aria-label="กำลังโหลดเว็บไซต์ตลาดอาถรรพ์">
+    <div class="lantern-ring"></div>
+    <div class="splash-title">ตลาดอาถรรพ์ (Tiny night market 3D)</div>
+    <div class="splash-sub">Crooked Lantern Game Studio — กำลังเปิดประตูตลาด...</div>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('loading-splash');
+      if (splash) {
+        splash.style.opacity = '0';
+        setTimeout(function () {
+          if (splash && splash.parentNode) {
+            splash.parentNode.removeChild(splash);
+          }
+        }, 320);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
